@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Dỗ người yêu 💖</title>
+<style>
+body {
+    margin:0;
+    padding:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#ffe6f0;
+    overflow:hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "San Francisco", sans-serif;
+}
+
+/* Khung iPhone */
+.iphone {
+    position: relative;
+    width: 375px;
+    height: 667px;
+    border: 16px solid #333;
+    border-radius: 40px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+/* Notch giả lập */
+.notch {
+    position: absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width: 210px;
+    height: 30px;
+    background:#000;
+    border-radius: 0 0 20px 20px;
+}
+
+/* Màn hình trong iPhone */
+.screen {
+    position: absolute;
+    top:30px;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+/* Card dỗ người yêu */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    width: 320px;
+    margin: 40px auto;
+    position: relative;
+    z-index: 1;
+}
+
+.card h1 {
+    color: #ff4d6d;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.card button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.card button:active {
+    transform: scale(0.95);
+    background: #e63957;
+}
+
+.card .love-text {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #d6336c;
+    display: none; /* Ẩn lúc đầu */
+}
+
+/* Tim bay */
+.heart {
+    position: absolute;
+    pointer-events: none;
+    animation: fly linear forwards;
+    opacity:0;
+}
+
+@keyframes fly {
+    0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity:1; }
+    50% { transform: translateY(-200px) rotate(180deg) scale(1); opacity:1; }
+    100% { transform: translateY(-600px) rotate(360deg) scale(1.5); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="iphone">
+    <div class="notch"></div>
+    <div class="screen">
+        <div class="card">
+            <h1>Xin lỗi babi iu dấu cụa a💕</h1>
+    <p>Tớ biết tớ làm cậu buồn nhiều lắm 😭😔😢<br>Nhưng cậu là quan trọng nhất với tớ ❤️‍🔥💝💗💓❣️💞💘💖💕❤️</p>
+    <button onclick="burstHearts()">Nhấn để làm hòa 🥺</button>
+    <div class="love-text">
+        Cảm ơn cậu đã luôn ở bên 💗💓💖<br>Mình cùng cười lại nhé 😝😍🥰😘
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Tạo tim nền liên tục
+function createHeart() {
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = '💖';
+    const screenWidth = document.querySelector('.screen').clientWidth;
+    heart.style.left = Math.random() * (screenWidth - 30) + 'px';
+    heart.style.fontSize = 15 + Math.random() * 25 + 'px';
+
+    const colors = ['#ff4d6d','#ff85a2','#ff99c8','#ff6699','#ff1a75'];
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+    heart.style.animationDuration = (2 + Math.random()*3) + 's';
+
+    document.querySelector('.screen').appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}
+setInterval(createHeart, 250);
+
+// Hiển thị thông điệp và bùng nổ tim khi nhấn nút
+function showLove() {
+    document.getElementById('loveText').style.display = 'block';
+    // Bùng nổ tim
+    for(let i=0; i<60; i++){
+        setTimeout(()=>{ createHeart(); }, i*50);
+    }
+}
+</script>
+
+</body>
+</html>
